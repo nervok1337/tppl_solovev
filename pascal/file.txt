@@ -1,4 +1,0 @@
-BEGIN
-  x := 123 % 100;
-  PRINT x+x;
-END.
