@@ -9,6 +9,7 @@ from syntax_tree import (
     NumberLiteral,
     UnaryExpression,
     Variable,
+    Print
 )
 
 
@@ -36,6 +37,9 @@ class Interpreter:
             if scope is None:
                 scope = self.scopes[-1]
             scope[name] = value
+        elif isinstance(statement, Print):
+            value = self.evaluate_expression(statement.expression)
+            print(value)
         else:
             raise TypeError("неизвестный узел оператора")
 
@@ -54,6 +58,7 @@ class Interpreter:
             return self.evaluate_unary(expression)
         if isinstance(expression, BinaryExpression):
             return self.evaluate_binary(expression)
+
         raise TypeError("неизвестный узел выражения")
 
     def read_variable(self, token):

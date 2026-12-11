@@ -4,7 +4,7 @@ from tokens import Token
 
 
 DIGITS = "0123456789"
-KEYWORDS = {"BEGIN", "END"}
+KEYWORDS = {"BEGIN", "END", "PRINT"}
 PUNCTUATION = {
     ":=": "ASSIGN",
     ";": "SEMI",

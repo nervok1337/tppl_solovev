@@ -36,3 +36,8 @@ class BinaryExpression:
     def __init__(self, first, steps):
         self.first = first
         self.steps = steps
+
+
+class Print:
+    def __init__(self, expression):
+        self.expression = expression

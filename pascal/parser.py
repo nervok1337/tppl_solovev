@@ -8,6 +8,7 @@ from syntax_tree import (
     NumberLiteral,
     UnaryExpression,
     Variable,
+    Print
 )
 
 
@@ -72,6 +73,8 @@ class Parser:
             return self.parse_block()
         if token.kind == "ID":
             return self.parse_assignment()
+        if token.kind == "PRINT":
+            return self.parse_print()
         if token.kind in ("SEMI", "END", "EOF"):
             return None
         raise PascalError("syntax", "ожидался оператор", token)
@@ -126,3 +129,9 @@ class Parser:
             self.expect("RPAREN", "ожидалась закрывающая скобка ')'")
             return expression
         raise PascalError("syntax", "ожидалось выражение", token)
+    
+    def parse_print(self):
+        self.advance()
+        expression = self.parse_expression()
+        return Print(expression)
+
