@@ -2,10 +2,10 @@ import json
 import sys
 
 
-from errors import PascalError
-from interpreter import Interpreter
-from lexer import Lexer
-from parser import Parser
+from src.errors import PascalError
+from src.interpreter import Interpreter
+from src.lexer import Lexer
+from src.parser import Parser
 
 
 def interpret(text):

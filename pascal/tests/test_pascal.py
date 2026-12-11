@@ -5,9 +5,9 @@ from runpy import run_path
 
 import pytest
 
-from errors import PascalError
-from lexer import Lexer
-from operators import BINARY_OPERATORS
+from src.errors import PascalError
+from src.lexer import Lexer
+from src.operators import BINARY_OPERATORS
 
 
 SCRIPT = Path(__file__).with_name("main.py")

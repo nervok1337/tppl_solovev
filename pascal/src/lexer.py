@@ -1,6 +1,6 @@
-from errors import PascalError
-from operators import BINARY_OPERATORS, UNARY_OPERATORS
-from tokens import Token
+from .errors import PascalError
+from .operators import BINARY_OPERATORS, UNARY_OPERATORS
+from .tokens import Token
 
 
 DIGITS = "0123456789"

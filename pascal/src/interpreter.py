@@ -1,8 +1,8 @@
 import math
 
-from errors import PascalError
-from operators import BINARY_OPERATORS, UNARY_OPERATORS
-from syntax_tree import (
+from .errors import PascalError
+from .operators import BINARY_OPERATORS, UNARY_OPERATORS
+from .syntax_tree import (
     Assignment,
     BinaryExpression,
     Block,
