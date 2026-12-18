@@ -19,12 +19,11 @@ class Device:
     def __init__(self, port, timeout=2):
         self.port = port
         self.timeout = timeout
-    
+
     def wait_ready(self):
         deadline = time.monotonic() + 5
-        response = self.read_line(deadline)
-        if response != b"READY":
-            raise OSError(f"ожидался READY, получено {response!r}")
+        while self.read_line(deadline) != b"READY":
+            pass
 
     def send_frame(self, leds):
         frame = build_frame(leds)

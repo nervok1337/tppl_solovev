@@ -24,6 +24,23 @@ class DeviceTests(unittest.TestCase):
         with self.assertRaisesRegex(OSError, "не полностью"):
             Device(port).send_frame([Led()])
 
+    def test_ready_noise_does_not_reset_timeout(self):
+        device = Device(Mock())
+        with patch("time.monotonic", return_value=10), patch.object(
+            device, "read_line", side_effect=[b"boot", b"NOT READY", b"\x00 READY", TimeoutError()]
+        ) as read_line:
+            with self.assertRaises(TimeoutError):
+                device.wait_ready()
+        self.assertEqual(read_line.call_args_list, [call(15)] * 4)
+        device.port.write.assert_not_called()
+
+    def test_repeated_ready_before_acknowledgement(self):
+        port = Mock()
+        port.write.return_value = 50
+        device = Device(port)
+        with patch.object(device, "read_line", side_effect=[b"READY", b"OK"]):
+            device.send_frame([Led()])
+
     def test_protocol_errors(self):
         for reply, message in [(b"ERR\n", "ERR"), (b"?\n", "неизвестный"),
                                (b"", "закрыто"), (b"OK", "не ответило")]:
@@ -45,7 +62,7 @@ class DeviceTests(unittest.TestCase):
         self.addCleanup(os.close, slave)
         tty.setraw(slave)
         settings = termios.tcgetattr(slave)
-        os.write(master, b"READY\r\n" + b"OK\n" * 4)
+        os.write(master, b"\xff\xfe\n\r\nBooting...\n\x00 READY\r\nREADY\r\n" + b"OK\n" * 4)
         source = "leds 2; set all color #FFFF00; on all; wait 20ms; off 0; wait 1s;"
         with patch("time.sleep") as sleep:
             result = interpret(source, os.ttyname(slave))
