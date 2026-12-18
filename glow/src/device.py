@@ -4,6 +4,7 @@ from contextlib import contextmanager
 
 
 FRAME_LEDS = 8
+# FRAME_LEDS = 16
 
 
 def build_frame(leds):
@@ -18,6 +19,12 @@ class Device:
     def __init__(self, port, timeout=2):
         self.port = port
         self.timeout = timeout
+    
+    def wait_ready(self):
+        deadline = time.monotonic() + 5
+        response = self.read_line(deadline)
+        if response != b"READY":
+            raise OSError(f"ожидался READY, получено {response!r}")
 
     def send_frame(self, leds):
         frame = build_frame(leds)
@@ -62,7 +69,10 @@ def open_device(path):
                 settings = termios.tcgetattr(fd)
                 settings[4] = settings[5] = termios.B115200
                 termios.tcsetattr(fd, termios.TCSANOW, settings)
-                yield Device(port)
+                
+                device = Device(port)
+                device.wait_ready()
+                yield device
             finally:
                 termios.tcsetattr(fd, termios.TCSANOW, original)
         except termios.error as error:

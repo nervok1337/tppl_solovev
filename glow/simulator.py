@@ -2,6 +2,7 @@ import serial
 import sys
 
 FRAME_LENGTH = 49  # 1 ('F') + 8 * 6
+# FRAME_LENGTH = 97  # 1 + 16 * 6
 
 def is_valid_frame(line: str) -> bool:
     if len(line) != FRAME_LENGTH:
