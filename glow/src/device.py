@@ -22,7 +22,7 @@ class Device:
 
     def wait_ready(self):
         deadline = time.monotonic() + 5
-        while self.read_line(deadline) != b"READY":
+        while b"READY" not in self.read_line(deadline):
             pass
 
     def send_frame(self, leds):
