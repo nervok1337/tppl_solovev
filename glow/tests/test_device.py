@@ -27,7 +27,7 @@ class DeviceTests(unittest.TestCase):
     def test_ready_noise_does_not_reset_timeout(self):
         device = Device(Mock())
         with patch("time.monotonic", return_value=10), patch.object(
-            device, "read_line", side_effect=[b"boot", b"NOT READY", b"\x00 READY", TimeoutError()]
+            device, "read_line", side_effect=[b"boot", b"RE", b"ADY", TimeoutError()]
         ) as read_line:
             with self.assertRaises(TimeoutError):
                 device.wait_ready()
@@ -62,7 +62,7 @@ class DeviceTests(unittest.TestCase):
         self.addCleanup(os.close, slave)
         tty.setraw(slave)
         settings = termios.tcgetattr(slave)
-        os.write(master, b"\xff\xfe\n\r\nBooting...\n\x00 READY\r\nREADY\r\n" + b"OK\n" * 4)
+        os.write(master, b"\xff\xfe\n\r\nBooting...\n\x0012345READY!\r\n" + b"OK\n" * 4)
         source = "leds 2; set all color #FFFF00; on all; wait 20ms; off 0; wait 1s;"
         with patch("time.sleep") as sleep:
             result = interpret(source, os.ttyname(slave))
