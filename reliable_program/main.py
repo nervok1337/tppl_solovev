@@ -14,20 +14,20 @@ async def main(duration):
     collection = asyncio.gather(
         *(collect(*server, deadline, s) for server, s in zip(SERVERS, stats))
     )
-    if sys.stderr.isatty():
-        while True:
-            elapsed = duration if collection.done() else int(loop.time() - start)
-            print(
-                f"Время: {elapsed:g} с\n"
-                f"Температура и давление: {stats[0].saved}\n"
-                f"Ускорение: {stats[1].saved}",
-                file=sys.stderr, flush=True,
-            )
-            if collection.done():
-                break
-            await asyncio.wait([collection], timeout=1)
+    # if sys.stderr.isatty():
+    #     while True:
+    #         elapsed = duration if collection.done() else int(loop.time() - start)
+    #         print(
+    #             f"Время: {elapsed:g} с\n"
+    #             f"Температура и давление: {stats[0].saved}\n"
+    #             f"Ускорение: {stats[1].saved}",
+    #             file=sys.stderr, flush=True,
+    #         )
+    #         if collection.done():
+    #             break
+    #         await asyncio.wait([collection], timeout=1)
 
-            print("\033[3F", end="", file=sys.stderr)
+    #         print("\033[3F", end="", file=sys.stderr)
     await collection
 
     for number, s in enumerate(stats, start=1):
